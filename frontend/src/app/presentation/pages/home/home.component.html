@@ -1,0 +1,228 @@
+<div class="background">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+  <div class="blob blob4"></div>
+</div>
+
+<div class="header-row pt-12">
+  <div class="logo-container">
+    <img
+      [src]="
+        currentTheme().id === 'light'
+          ? 'img/logo_inverted.png'
+          : 'img/logo_transparent-bg.png'
+      "
+      alt="logo"
+      class="logo"
+    />
+  </div>
+  <div class="toolbar-container">
+    <mat-toolbar class="!p-2 !h-14 flex gap-2">
+      <button
+        mat-button
+        routerLink="."
+        fragment="inicio"
+        routerLinkActive="active-link"
+        [routerLinkActiveOptions]="{ exact: false }"
+      >
+        Inicio
+      </button>
+
+      <button
+        mat-button
+        routerLink="."
+        fragment="servicios"
+        routerLinkActive="active-link"
+        [routerLinkActiveOptions]="{ exact: false }"
+      >
+        Servicios
+      </button>
+
+      <button
+        mat-button
+        routerLink="."
+        fragment="nosotros"
+        routerLinkActive="active-link"
+        [routerLinkActiveOptions]="{ exact: false }"
+      >
+        Nosotros
+      </button>
+
+      <button
+        mat-button
+        routerLink="."
+        fragment="contacto"
+        routerLinkActive="active-link"
+        [routerLinkActiveOptions]="{ exact: false }"
+      >
+        Contacto
+      </button>
+    </mat-toolbar>
+  </div>
+  <div class="theme-toggle-container">
+    <button mat-icon-button (click)="toggleTheme()">
+      <i-tabler
+        class="mb-1"
+        [name]="currentTheme().id === 'dark' ? 'moon' : 'sun'"
+      ></i-tabler>
+    </button>
+  </div>
+</div>
+
+<div id="inicio" class="main-content">
+  <div class="content-wrapper">
+    <div class="tag-badge">
+      <span>DEV AGENCY 🚀</span>
+    </div>
+
+    <h1 class="main-title">Experiencia digital para su negocio</h1>
+
+    <p class="subtitle">Diseño, desarrollo y consultoría ✨</p>
+
+    <div class="background-text">ASTROWISE</div>
+
+    <div class="feature-card">
+      <div class="feature-icon">💎</div>
+      <p class="feature-text">Impulsamos resultados medibles y sostenibles</p>
+    </div>
+
+    <div class="footer-question">
+      <p>¿Qué servicios ofrecemos?</p>
+      <i-tabler name="chevron-down" class="arrow-icon"></i-tabler>
+    </div>
+  </div>
+</div>
+
+<div class="float-contact-button">
+  <button mat-stroked-button>
+    <div class="flex items-center gap-2 !p-0">
+      <img src="img/icon-whatsapp.svg" alt="icon-whatsapp" width="25" />
+      <span>Contactarse</span>
+    </div>
+  </button>
+</div>
+
+<div
+  id="servicios"
+  class="flex mt-12 flex-col items-center justify-center mb-12"
+>
+  <h1 class="secondary-title">Nuestros servicios</h1>
+  <div
+    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 place-items-center"
+  >
+    <div class="feature-card">
+      <div class="feature-icon">💼</div>
+      <p class="feature-text">Desarrollo de aplicaciones web escalables</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">📱</div>
+      <p class="feature-text">Creación de apps móviles para iOS y Android</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">⚙️</div>
+      <p class="feature-text">Automatización de procesos y sistemas internos</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🎨</div>
+      <p class="feature-text">
+        Diseño UI/UX profesional centrado en usabilidad
+      </p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🔌</div>
+      <p class="feature-text">Integración de APIs y servicios de terceros</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">☁️</div>
+      <p class="feature-text">Arquitectura cloud y despliegue con DevOps</p>
+    </div>
+  </div>
+</div>
+
+<section
+  id="nosotros"
+  class="flex mt-32 flex-col items-center justify-center mb-12"
+>
+  <h1 class="secondary-title">Nosotros</h1>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-10 mt-10 max-w-4xl">
+    <div class="nosotros-card">
+      <img
+        src="https://i.pravatar.cc/200"
+        alt="Foto Persona 1"
+        class="rounded-full mb-4"
+      />
+      <h2 class="text-xl font-semibold mb-2">Matías Iglesias</h2>
+      <p>
+        Matías es un desarrollador full-stack con amplia experiencia en la
+        creación de aplicaciones web y arquitecturas escalables. Apasionado por
+        las buenas prácticas y la mejora continua, combina conocimientos en
+        múltiples tecnologías para ofrecer soluciones sólidas y eficientes.
+      </p>
+    </div>
+
+    <div class="nosotros-card">
+      <img
+        src="https://i.pravatar.cc/200"
+        alt="Foto Persona 2"
+        class="rounded-full mb-4"
+      />
+      <h2 class="text-xl font-semibold mb-2">Facundo Palmieri</h2>
+      <p>
+        Facundo es un diseñador UI/UX especializado en crear experiencias
+        digitales claras, accesibles y visualmente atractivas. Su enfoque
+        centrado en el usuario y su atención al detalle garantizan productos
+        intuitivos y funcionales.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section
+  id="contacto"
+  class="flex mt-32 flex-col items-center justify-center mb-12"
+>
+  <h1 class="secondary-title">Contacto</h1>
+
+  <div
+    class="contact-card mt-10 max-w-5xl w-full grid grid-cols-1 md:grid-cols-2 gap-10 p-10"
+  >
+    <!-- Texto lateral -->
+    <div>
+      <h2 class="text-4xl font-bold mb-4">¿Tiene un proyecto en mente? 🚀</h2>
+      <p class="text-lg opacity-80 leading-relaxed">
+        ¡Nos encantaría saber! Si está listo para iniciar un nuevo sitio web o
+        mejorar uno existente, estamos aquí para transformar sus ideas en
+        realidad.
+      </p>
+    </div>
+
+    <!-- Formulario -->
+    <form class="flex flex-col gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <input type="text" placeholder="Nombre" class="input-contact" />
+        <input type="email" placeholder="Email" class="input-contact" />
+      </div>
+
+      <textarea
+        rows="5"
+        placeholder="Su mensaje..."
+        class="input-contact resize-none"
+      ></textarea>
+
+      <button mat-flat-button>Enviar</button>
+    </form>
+  </div>
+</section>
+
+<footer class="footer-simple">
+  <p>
+    📧 astrowisetechnologies&#64;gmail.com – 📍 Buenos Aires, Argentina – ©
+    AstroWise 2025
+  </p>
+</footer>

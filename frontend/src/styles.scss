@@ -1,0 +1,286 @@
+// Custom Theming for Angular Material
+// For more information: https://material.angular.io/guide/theming
+@use "@angular/material" as mat;
+
+@use "tailwindcss";
+@import "./app/themes/themes.css";
+
+body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: var(--mat-sys-background);
+  color: var(--mat-sys-on-background);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+// Estilos custom angular material (ver de sacar de acá)
+body {
+  //Revisar el motivo (barra en label) por el que es necesario agregar esta línea
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border: none;
+  }
+
+  label {
+    display: inline-flex !important;
+  }
+
+  .mat-mdc-checkbox {
+    .mdc-checkbox {
+      border-radius: 6px;
+      width: 20px;
+      height: 20px;
+
+      .mdc-checkbox__background {
+        border-radius: 6px;
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+
+  .snackbar-success {
+    @include mat.snack-bar-overrides(
+      (
+        container-color: rgba(16, 185, 129),
+        supporting-text-color: white,
+        button-color: #ffffff,
+        supporting-text-size: 16px,
+        supporting-text-weight: 500,
+      )
+    );
+  }
+
+  .snackbar-error {
+    @include mat.snack-bar-overrides(
+      (
+        container-color: rgb(245, 101, 101),
+        supporting-text-color: white,
+        button-color: #ffffff,
+        supporting-text-size: 16px,
+        supporting-text-weight: 500,
+      )
+    );
+  }
+
+  .snackbar-warning {
+    @include mat.snack-bar-overrides(
+      (
+        container-color: rgb(251, 146, 60),
+        supporting-text-color: white,
+        button-color: #ffffff,
+        supporting-text-size: 16px,
+        supporting-text-weight: 500,
+      )
+    );
+  }
+
+  .snackbar-info {
+    @include mat.snack-bar-overrides(
+      (
+        container-color: rgb(56, 189, 248),
+        supporting-text-color: white,
+        button-color: #ffffff,
+        supporting-text-size: 16px,
+        supporting-text-weight: 500,
+      )
+    );
+  }
+
+  .list-item-menu {
+    @include mat.list-overrides(
+      (
+        active-indicator-shape: var(--mat-sys-corner-large),
+      )
+    );
+  }
+
+  .active-link {
+    @include mat.list-overrides(
+      (
+        list-item-container-color: var(--mat-sys-secondary),
+      )
+    );
+  }
+
+  @include mat.button-overrides(
+    (
+      filled-container-shape: var(--mat-sys-corner-large),
+      outlined-container-shape: var(--mat-sys-corner-large),
+      protected-container-shape: var(--mat-sys-corner-large),
+      text-container-shape: var(--mat-sys-corner-large),
+    )
+  );
+
+  @include mat.tooltip-overrides(
+    (
+      container-color: var(--mat-sys-secondary),
+      supporting-text-color: var(--mat-sys-on-secondary-container),
+      container-shape: 12px,
+    )
+  );
+
+  @include mat.card-overrides(
+    (
+      container-color: var(--mat-sys-content-container-color),
+      outlined-outline-width: 0,
+      outlined-container-elevation: var(--mat-sys-level1),
+    )
+  );
+
+  @include mat.form-field-overrides(
+    (
+      container-height: 50px,
+      container-vertical-padding: 14px,
+      container-text-size: 16px,
+      outlined-container-shape: 10px,
+      filled-container-shape: 10px,
+    )
+  );
+
+  @include mat.table-overrides(
+    (
+      background-color: (
+        --mat-sys-content-container-color,
+      ),
+      header-headline-size: 16px,
+      header-headline-weight: 600,
+      row-item-outline-color: rgba(0, 0, 0, 0.1),
+      row-item-outline-width: 1px,
+    )
+  );
+
+  @include mat.divider-overrides(
+    (
+      width: 3px,
+    )
+  );
+
+  @include mat.chips-overrides(
+    (
+      container-shape-radius: var(--mat-sys-corner-extra-large),
+    )
+  );
+
+  @include mat.paginator-overrides(
+    (
+      container-background-color: var(--mat-sys-content-container-color),
+    )
+  );
+
+  @include mat.stepper-overrides(
+    (
+      container-color: var(--mat-sys-content-toolbar-container-color),
+    )
+  );
+
+  @include mat.dialog-overrides(
+    (
+      container-max-width: 1200px,
+    )
+  );
+
+  @include mat.expansion-overrides(
+    (
+      container-background-color: var(--mat-sys-content-container-color),
+    )
+  );
+
+  mat-expansion-panel {
+    box-shadow: var(--mat-sys-level1) !important;
+  }
+
+  .checkbox-item {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    padding: 0rem 1rem 0rem 0rem;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition-property: color, background-color, border-color;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+    color: var(--mat-sys-on-surface);
+    background-color: var(--mat-sys-surface-container-low);
+
+    &:hover {
+      background-color: var(--mat-sys-surface-container-high);
+    }
+
+    .mdc-checkbox {
+      .mdc-checkbox__ripple {
+        display: none;
+      }
+
+      &:hover .mdc-checkbox__background {
+        &::before {
+          opacity: 0 !important;
+        }
+      }
+
+      .mdc-checkbox__background {
+        &::before {
+          opacity: 0 !important;
+        }
+      }
+    }
+
+    &:hover .mdc-checkbox {
+      .mdc-checkbox__background {
+        &::before {
+          opacity: 0 !important;
+        }
+      }
+    }
+  }
+
+  mat-toolbar {
+    background: var(--mat-sys-toolbar-background) !important;
+    backdrop-filter: blur(10px) saturate(100%);
+    -webkit-backdrop-filter: blur(10px) saturate(100%);
+    border: 1px solid var(--mat-sys-toolbar-border);
+    border-radius: var(--mat-sys-corner-full);
+    display: flex;
+    justify-content: center;
+    width: auto;
+    overflow: hidden;
+
+    // Efecto de brillo superior (liquid glass)
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--mat-sys-toolbar-glow) 50%,
+        transparent
+      );
+    }
+
+    // Efecto de reflejo sutil
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(
+        180deg,
+        var(--mat-sys-toolbar-reflect) 0%,
+        transparent 50%
+      );
+      pointer-events: none;
+    }
+  }
+}
