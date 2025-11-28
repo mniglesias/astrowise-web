@@ -5,8 +5,8 @@
   <div class="blob blob4"></div>
 </div>
 
-<div class="header-row pt-12">
-  <div class="logo-container fade-in-static" appFadeIn>
+<div class="sidebar">
+  <div class="logo-container slide-in-left" appFadeIn>
     <img
       [src]="
         currentTheme().id === 'light'
@@ -17,50 +17,58 @@
       class="logo"
     />
   </div>
-  <div class="toolbar-container">
-    <mat-toolbar class="!p-2 !h-14 flex gap-2 fade-in-static" appFadeIn>
+  <div class="toolbar-container slide-in-left" appFadeIn>
+    <div class="nav-container flex flex-col gap-4">
       <button
-        mat-button
+        mat-icon-button
         routerLink="."
         fragment="inicio"
         routerLinkActive="active-link"
         [routerLinkActiveOptions]="{ exact: false }"
+        matTooltip="Inicio"
+        matTooltipPosition="right"
       >
-        Inicio
+        <i-tabler name="home" class="mb-1"></i-tabler>
       </button>
 
       <button
-        mat-button
+        mat-icon-button
         routerLink="."
         fragment="servicios"
         routerLinkActive="active-link"
         [routerLinkActiveOptions]="{ exact: false }"
+        matTooltip="Servicios"
+        matTooltipPosition="right"
       >
-        Servicios
+        <i-tabler name="devices-code" class="mb-1"></i-tabler>
       </button>
 
       <button
-        mat-button
+        mat-icon-button
         routerLink="."
         fragment="nosotros"
         routerLinkActive="active-link"
         [routerLinkActiveOptions]="{ exact: false }"
+        matTooltip="Nosotros"
+        matTooltipPosition="right"
       >
-        Nosotros
+        <i-tabler name="users" class="mb-1"></i-tabler>
       </button>
 
       <button
-        mat-button
+        mat-icon-button
         routerLink="."
         fragment="contacto"
         routerLinkActive="active-link"
         [routerLinkActiveOptions]="{ exact: false }"
+        matTooltip="Contacto"
+        matTooltipPosition="right"
       >
-        Contacto
+        <i-tabler name="mail" class="mb-1"></i-tabler>
       </button>
-    </mat-toolbar>
+    </div>
   </div>
-  <div class="theme-toggle-container fade-in-static" appFadeIn>
+  <div class="theme-toggle-container slide-in-left" appFadeIn>
     <button mat-icon-button (click)="toggleTheme()">
       <i-tabler
         class="mb-1"
@@ -70,7 +78,8 @@
   </div>
 </div>
 
-<div id="inicio" class="main-content fade-in" appFadeIn>
+<div class="page-wrapper">
+  <div id="inicio" class="main-content fade-in" appFadeIn>
   <div class="content-wrapper">
     <div class="tag-badge slide-in-down" appFadeIn>
       <span>DEV AGENCY 🚀</span>
@@ -223,9 +232,10 @@
   </div>
 </section>
 
-<footer class="footer-simple fade-in" appFadeIn>
-  <p>
-    📧 astrowisetechnologies&#64;gmail.com – 📍 Buenos Aires, Argentina – ©
-    AstroWise 2025
-  </p>
-</footer>
+  <footer class="footer-simple fade-in" appFadeIn>
+    <p>
+      📧 astrowisetechnologies&#64;gmail.com – 📍 Buenos Aires, Argentina – ©
+      AstroWise 2025
+    </p>
+  </footer>
+</div>

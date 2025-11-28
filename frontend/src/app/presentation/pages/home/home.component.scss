@@ -12,19 +12,24 @@
   width: 100%;
 }
 
-.header-row {
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 80px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  width: 100%;
-  position: relative;
+  justify-content: space-between;
+  padding: 40px 0;
   z-index: 50;
+  // background: rgba(255, 255, 255, 0.05); // Optional: subtle background
+  // backdrop-filter: blur(10px);
 }
 
 .logo-container {
-  position: absolute;
-  left: 40px;
-  display: flex;
-  align-items: center;
+  position: relative;
   z-index: 2;
 }
 
@@ -34,18 +39,18 @@
 }
 
 .toolbar-container {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+  position: relative;
   z-index: 2;
 }
 
 .theme-toggle-container {
-  position: absolute;
-  right: 40px;
-  display: flex;
-  align-items: center;
+  position: relative;
   z-index: 2;
+}
+
+.page-wrapper {
+  margin-left: 80px;
+  width: calc(100% - 80px);
 }
 
 .main-content {
