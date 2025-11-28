@@ -6,6 +6,7 @@ import { MatToolbarModule } from "@angular/material/toolbar";
 import { MatTooltipModule } from "@angular/material/tooltip";
 import { IconsModule } from "../../../utils/tabler-icons.module";
 import { ThemeService } from "../../../services/theme.service";
+import { FadeInDirective } from "../../directives/fade-in.directive";
 
 @Component({
   selector: "app-home",
@@ -18,7 +19,9 @@ import { ThemeService } from "../../../services/theme.service";
     MatButtonModule,
     MatTooltipModule,
     RouterModule,
+    RouterModule,
     IconsModule,
+    FadeInDirective,
   ],
 })
 export class HomeComponent {

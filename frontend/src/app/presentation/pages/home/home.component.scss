@@ -17,6 +17,7 @@
   align-items: center;
   width: 100%;
   position: relative;
+  z-index: 50;
 }
 
 .logo-container {
@@ -95,9 +96,9 @@
 }
 
 .main-title {
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: clamp(3rem, 5.5vw, 5rem);
+  font-weight: 500;
+  line-height: 1.1;
   margin: 0 0 24px 0;
   color: var(--mat-sys-on-background);
   text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
@@ -249,7 +250,7 @@ $color2: #ff5857;
   height: 280px;
   top: 10%;
   left: 5%;
-  animation: moveVertical 12s infinite ease-in-out;
+  animation: moveVertical 10s infinite ease-in-out;
 }
 
 .blob2 {
@@ -257,7 +258,7 @@ $color2: #ff5857;
   height: 240px;
   bottom: 20%;
   right: 10%;
-  animation: moveHorizontal 14s infinite ease-in-out;
+  animation: moveHorizontal 12s infinite ease-in-out;
 }
 
 .blob3 {
@@ -265,7 +266,7 @@ $color2: #ff5857;
   height: 320px;
   top: 50%;
   right: 40%;
-  animation: bounceBlob 11s infinite ease-in-out;
+  animation: bounceBlob 15s infinite ease-in-out;
 }
 
 .blob4 {
@@ -273,7 +274,7 @@ $color2: #ff5857;
   height: 180px;
   top: 10%;
   right: 30%;
-  animation: moveDiagonal 16s infinite ease-in-out;
+  animation: moveDiagonal 20s infinite ease-in-out;
 }
 
 /* ================================

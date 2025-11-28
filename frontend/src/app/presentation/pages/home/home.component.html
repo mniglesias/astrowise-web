@@ -6,7 +6,7 @@
 </div>
 
 <div class="header-row pt-12">
-  <div class="logo-container">
+  <div class="logo-container fade-in-static" appFadeIn>
     <img
       [src]="
         currentTheme().id === 'light'
@@ -18,7 +18,7 @@
     />
   </div>
   <div class="toolbar-container">
-    <mat-toolbar class="!p-2 !h-14 flex gap-2">
+    <mat-toolbar class="!p-2 !h-14 flex gap-2 fade-in-static" appFadeIn>
       <button
         mat-button
         routerLink="."
@@ -60,7 +60,7 @@
       </button>
     </mat-toolbar>
   </div>
-  <div class="theme-toggle-container">
+  <div class="theme-toggle-container fade-in-static" appFadeIn>
     <button mat-icon-button (click)="toggleTheme()">
       <i-tabler
         class="mb-1"
@@ -70,15 +70,15 @@
   </div>
 </div>
 
-<div id="inicio" class="main-content">
+<div id="inicio" class="main-content fade-in" appFadeIn>
   <div class="content-wrapper">
-    <div class="tag-badge">
+    <div class="tag-badge slide-in-down" appFadeIn>
       <span>DEV AGENCY 🚀</span>
     </div>
 
-    <h1 class="main-title">Experiencia digital para su negocio</h1>
+    <h1 class="main-title blur-reveal" appFadeIn>Experiencia digital para su negocio</h1>
 
-    <p class="subtitle">Diseño, desarrollo y consultoría ✨</p>
+    <p class="subtitle blur-reveal" appFadeIn>Diseño, desarrollo y consultoría ✨</p>
 
     <div class="background-text">ASTROWISE</div>
 
@@ -105,7 +105,8 @@
 
 <div
   id="servicios"
-  class="flex mt-12 flex-col items-center justify-center mb-12"
+  class="flex mt-12 flex-col items-center justify-center mb-12 fade-in"
+  appFadeIn
 >
   <h1 class="secondary-title">Nuestros servicios</h1>
   <div
@@ -147,7 +148,8 @@
 
 <section
   id="nosotros"
-  class="flex mt-32 flex-col items-center justify-center mb-12"
+  class="flex mt-32 flex-col items-center justify-center mb-12 fade-in"
+  appFadeIn
 >
   <h1 class="secondary-title">Nosotros</h1>
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-10 mt-10 max-w-4xl">
@@ -185,7 +187,8 @@
 
 <section
   id="contacto"
-  class="flex mt-32 flex-col items-center justify-center mb-12"
+  class="flex mt-32 flex-col items-center justify-center mb-12 fade-in"
+  appFadeIn
 >
   <h1 class="secondary-title">Contacto</h1>
 
@@ -194,7 +197,7 @@
   >
     <!-- Texto lateral -->
     <div>
-      <h2 class="text-4xl font-bold mb-4">¿Tiene un proyecto en mente? 🚀</h2>
+      <h2 class="text-4xl font-bold mb-4">¿Tienes un proyecto en mente? 🚀</h2>
       <p class="text-lg opacity-80 leading-relaxed">
         ¡Nos encantaría saber! Si está listo para iniciar un nuevo sitio web o
         mejorar uno existente, estamos aquí para transformar sus ideas en
@@ -220,7 +223,7 @@
   </div>
 </section>
 
-<footer class="footer-simple">
+<footer class="footer-simple fade-in" appFadeIn>
   <p>
     📧 astrowisetechnologies&#64;gmail.com – 📍 Buenos Aires, Argentina – ©
     AstroWise 2025
