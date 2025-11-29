@@ -396,6 +396,35 @@ $color2: #ff5857;
   border: 1px solid var(--mat-sys-toolbar-border);
 }
 
+.about-content-container {
+  max-width: 850px;
+  margin: 2rem auto;
+  padding: 3rem;
+  background: var(--mat-sys-card-background);
+  backdrop-filter: blur(10px) saturate(100%);
+  -webkit-backdrop-filter: blur(10px) saturate(100%);
+  border: 1px solid var(--mat-sys-toolbar-border);
+  border-radius: var(--mat-sys-corner-extra-large);
+}
+
+.about-description {
+  font-size: 1.125rem;
+  line-height: 1.8;
+  color: var(--mat-sys-on-background);
+  margin-bottom: 1.5rem;
+  text-align: left;
+  opacity: 0.9;
+
+  strong {
+    color: var(--mat-sys-primary);
+    font-weight: 600;
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
 .contact-card {
   backdrop-filter: blur(12px);
   background: var(--mat-sys-card-background);
@@ -617,6 +646,56 @@ $color2: #ff5857;
       padding: 10px 20px;
       font-size: 0.9rem;
     }
+  }
+
+  // About content responsive
+  .about-content-container {
+    padding: 1.5rem;
+    margin: 1.5rem 20px;
+  }
+
+  .image-mosaic-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 140px);
+    gap: 10px;
+    margin: 1.5rem 0;
+  }
+
+  .mosaic-image {
+    // Primera imagen - arriba izquierda
+    &:nth-child(1) {
+      grid-column: 1 / 2;
+      grid-row: 1 / 2;
+    }
+
+    // Segunda imagen - arriba derecha
+    &:nth-child(2) {
+      grid-column: 2 / 3;
+      grid-row: 1 / 2;
+    }
+
+    // Tercera imagen - abajo izquierda
+    &:nth-child(3) {
+      grid-column: 1 / 2;
+      grid-row: 2 / 3;
+    }
+
+    // Cuarta imagen - abajo derecha
+    &:nth-child(4) {
+      grid-column: 2 / 3;
+      grid-row: 2 / 3;
+    }
+  }
+
+  .about-description {
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+
+  .highlight-phrase {
+    font-size: 1.25rem;
+    margin: 1.5rem 0;
   }
 
   // Nosotros cards
