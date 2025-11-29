@@ -257,6 +257,17 @@
   bottom: 4%;
   right: 2%;
   z-index: 9999;
+
+  button {
+    background: color-mix(
+      in srgb,
+      var(--mat-sys-card-background) 70%,
+      transparent
+    ) !important;
+    backdrop-filter: blur(10px) saturate(100%);
+    -webkit-backdrop-filter: blur(10px) saturate(100%);
+    border: 1px solid var(--mat-sys-toolbar-border) !important;
+  }
 }
 
 /* Variables */
@@ -410,4 +421,256 @@ $color2: #ff5857;
 .footer-simple p {
   margin: 0;
   white-space: nowrap;
+}
+
+/* ================================
+   MOBILE MENU TOGGLE BUTTON
+   ================================ */
+
+.mobile-menu-toggle {
+  display: none; // Oculto por defecto en desktop
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 101;
+  background: color-mix(
+    in srgb,
+    var(--mat-sys-card-background) 70%,
+    transparent
+  );
+  backdrop-filter: blur(10px) saturate(100%);
+  -webkit-backdrop-filter: blur(10px) saturate(100%);
+  border: 1px solid var(--mat-sys-toolbar-border);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+}
+
+.mobile-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 49;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  pointer-events: none;
+
+  &.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* ================================
+   RESPONSIVE MOBILE
+   ================================ */
+
+@media (max-width: 768px) {
+  // Mostrar botón hamburguesa
+  .mobile-menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  // Mostrar overlay en mobile
+  .mobile-overlay {
+    display: block;
+  }
+
+  // Logo fijo en la parte superior, más pequeño
+  .logo-container {
+    position: fixed;
+    top: 35px;
+    left: 20px;
+    z-index: 100;
+  }
+
+  .logo {
+    width: 160px;
+  }
+
+  // Sidebar oculto por defecto, se desliza desde la izquierda
+  .sidebar {
+    position: fixed;
+    left: -80px; // Oculto fuera de la pantalla
+    top: 0;
+    bottom: 0;
+    width: 80px;
+    transition: left 0.2s ease-in-out;
+
+    &.mobile-open {
+      left: 0; // Visible cuando está abierto
+    }
+
+    // Desactivar animaciones de fade-in en mobile
+    .slide-in-left {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  // Ajustar posicionamiento del theme toggle en mobile
+  .theme-toggle-container {
+    position: absolute;
+    bottom: 40px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    transform: none;
+    width: fit-content;
+  }
+
+  // Page wrapper sin margen izquierdo
+  .page-wrapper {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  // Main content con padding superior para el logo fijo
+  .main-content {
+    padding-top: 80px;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  // Ajustar tamaños de texto para mobile
+  .main-title {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    padding: 0 20px;
+  }
+
+  .secondary-title {
+    font-size: clamp(1.75rem, 6vw, 2.5rem);
+    padding: 0 20px;
+  }
+
+  .subtitle {
+    font-size: clamp(1rem, 4vw, 1.25rem);
+    padding: 0 20px;
+  }
+
+  // Content wrapper con padding lateral
+  .content-wrapper {
+    padding: 0 20px;
+  }
+
+  // Feature card adaptada
+  .feature-card {
+    padding: 20px 24px;
+    max-width: 100%;
+    margin: 0 20px;
+  }
+
+  .feature-text {
+    font-size: 1rem;
+  }
+
+  // Background text más pequeño
+  .background-text {
+    font-size: clamp(4rem, 20vw, 8rem);
+  }
+
+  // Footer adaptado
+  .footer-simple {
+    padding: 1.5rem 1rem;
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
+  .footer-simple p {
+    white-space: normal;
+  }
+
+  // Float contact button ajustado
+  .float-contact-button {
+    bottom: 20px;
+    right: 20px;
+
+    button {
+      padding: 10px 20px;
+      font-size: 0.9rem;
+    }
+  }
+
+  // Nosotros cards
+  .nosotros-card {
+    padding: 1.25rem;
+  }
+
+  // Contact card
+  .contact-card {
+    padding: 1.5rem;
+    margin: 0 20px;
+  }
+
+  // Secciones con padding lateral
+  #servicios,
+  #nosotros,
+  #contacto {
+    padding: 0 20px;
+    margin-top: 60px !important;
+  }
+
+  // Grid de servicios
+  #servicios .grid {
+    padding: 0;
+  }
+}
+
+// Para pantallas muy pequeñas (móviles en vertical)
+@media (max-width: 480px) {
+  .logo {
+    width: 120px;
+  }
+
+  .mobile-menu-toggle {
+    width: 44px;
+    height: 44px;
+    top: 18px;
+    right: 18px;
+  }
+
+  .main-title {
+    font-size: clamp(1.75rem, 10vw, 2.5rem);
+  }
+
+  .feature-card {
+    padding: 16px 20px;
+    margin: 0 16px;
+  }
+
+  .float-contact-button {
+    right: 16px;
+    bottom: 16px;
+
+    button {
+      padding: 8px 16px;
+      font-size: 0.85rem;
+    }
+
+    img {
+      width: 20px !important;
+    }
+  }
+
+  .content-wrapper,
+  .main-title,
+  .secondary-title,
+  .subtitle {
+    padding: 0 16px;
+  }
+
+  #servicios,
+  #nosotros,
+  #contacto {
+    padding: 0 16px;
+  }
+
+  .contact-card {
+    margin: 0 16px;
+    padding: 1.25rem;
+  }
 }

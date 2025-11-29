@@ -17,7 +17,17 @@
   />
 </div>
 
-<div class="sidebar">
+<button class="mobile-menu-toggle" mat-icon-button (click)="toggleMobileMenu()">
+  <i-tabler name="menu"></i-tabler>
+</button>
+
+<div
+  class="mobile-overlay"
+  [class.active]="isMobileMenuOpen"
+  (click)="toggleMobileMenu()"
+></div>
+
+<div class="sidebar" [class.mobile-open]="isMobileMenuOpen">
   <div class="toolbar-container slide-in-left" appFadeIn>
     <div class="nav-container flex flex-col gap-4">
       <button
@@ -167,7 +177,7 @@
     class="flex mt-32 flex-col items-center justify-center mb-12 fade-in"
     appFadeIn
   >
-    <h1 class="secondary-title">Nosotros</h1>
+    <h1 class="secondary-title">¿Quiénes somos?</h1>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-10 mt-10 max-w-4xl">
       <div class="nosotros-card">
         <img

@@ -30,6 +30,7 @@ export class HomeComponent {
   currentTheme = computed(() => this.themeService.currentTheme());
 
   isSticky = false;
+  isMobileMenuOpen = false;
 
   @HostListener("window:scroll")
   onScroll() {
@@ -41,5 +42,9 @@ export class HomeComponent {
   toggleTheme() {
     const newTheme = this.currentTheme().id === "light" ? "dark" : "light";
     this.themeService.setTheme(newTheme);
+  }
+
+  toggleMobileMenu() {
+    this.isMobileMenuOpen = !this.isMobileMenuOpen;
   }
 }
