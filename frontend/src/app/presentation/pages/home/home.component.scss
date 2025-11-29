@@ -529,11 +529,25 @@ $color2: #ff5857;
     width: 100%;
   }
 
-  // Main content con padding superior para el logo fijo
+  // Main content ocupando exactamente 100vh en mobile
   .main-content {
-    padding-top: 80px;
-    height: auto;
+    padding-top: 0;
+    height: 100vh;
     min-height: 100vh;
+    max-height: 100vh;
+    overflow: hidden;
+  }
+
+  // Content wrapper con distribución vertical
+  .content-wrapper {
+    padding: 0 20px;
+    height: 100%;
+    padding-top: 100px;
+    padding-bottom: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
   }
 
   // Ajustar tamaños de texto para mobile
@@ -565,6 +579,16 @@ $color2: #ff5857;
   }
 
   .feature-text {
+    font-size: 1rem;
+  }
+
+  // Footer question al final de la sección de inicio
+  .footer-question {
+    position: absolute;
+    bottom: 40px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
     font-size: 1rem;
   }
 
