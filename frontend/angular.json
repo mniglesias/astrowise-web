@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "odontologia-integral-fm": {
+    "astrowise-web": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -17,7 +17,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/odontologia-integral-fm",
+            "outputPath": "dist/astrowise-web",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": ["zone.js"],
@@ -61,10 +61,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "odontologia-integral-fm:build:production"
+              "buildTarget": "astrowise-web:build:production"
             },
             "development": {
-              "buildTarget": "odontologia-integral-fm:build:development"
+              "buildTarget": "astrowise-web:build:development"
             }
           },
           "defaultConfiguration": "development"
