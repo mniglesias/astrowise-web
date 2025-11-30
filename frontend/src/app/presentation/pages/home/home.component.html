@@ -121,12 +121,18 @@
   </div>
 
   <div class="float-contact-button">
-    <button mat-stroked-button>
-      <div class="flex items-center gap-2 !p-0">
-        <img src="img/icon-whatsapp.svg" alt="icon-whatsapp" width="25" />
-        <span>Hablemos</span>
-      </div>
-    </button>
+    <a
+      href="https://wa.me/5491165239188?text=Hola!%20Me%20gustaría%20consultar%20sobre%20sus%20servicios"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <button mat-stroked-button>
+        <div class="flex items-center gap-2 !p-0">
+          <img src="img/icon-whatsapp.svg" alt="icon-whatsapp" width="25" />
+          <span>Hablemos</span>
+        </div>
+      </button>
+    </a>
   </div>
 
   <div
@@ -211,19 +217,46 @@
       </div>
 
       <!-- Formulario -->
-      <form class="flex flex-col gap-4">
+      <form
+        [formGroup]="contactForm"
+        (ngSubmit)="onSubmit()"
+        class="flex flex-col gap-4"
+      >
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <input type="text" placeholder="Nombre" class="input-contact" />
-          <input type="email" placeholder="Email" class="input-contact" />
+          <input
+            type="text"
+            placeholder="Nombre"
+            class="input-contact"
+            formControlName="name"
+            [class.error]="
+              contactForm.get('name')?.invalid &&
+              contactForm.get('name')?.touched
+            "
+          />
+          <input
+            type="email"
+            placeholder="Email"
+            class="input-contact"
+            formControlName="email"
+            [class.error]="
+              contactForm.get('email')?.invalid &&
+              contactForm.get('email')?.touched
+            "
+          />
         </div>
 
         <textarea
           rows="5"
           placeholder="Su mensaje..."
           class="input-contact resize-none"
+          formControlName="message"
+          [class.error]="
+            contactForm.get('message')?.invalid &&
+            contactForm.get('message')?.touched
+          "
         ></textarea>
 
-        <button mat-flat-button>Enviar</button>
+        <button mat-flat-button type="submit">Enviar</button>
       </form>
     </div>
   </section>

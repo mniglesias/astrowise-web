@@ -258,6 +258,11 @@
   right: 2%;
   z-index: 9999;
 
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
   button {
     background: color-mix(
       in srgb,
@@ -460,6 +465,16 @@ $color2: #ff5857;
   background: color-mix(in srgb, var(--mat-sys-background) 70%, transparent);
   border-radius: var(--mat-sys-corner-large);
   border: 1px solid var(--mat-sys-secondary);
+  transition: border-color 0.2s ease;
+
+  &:focus {
+    outline: none;
+    border-color: var(--mat-sys-primary);
+  }
+
+  &.error {
+    border-color: var(--mat-sys-error);
+  }
 }
 
 .footer-simple {
