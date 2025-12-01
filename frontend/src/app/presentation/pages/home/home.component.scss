@@ -728,6 +728,7 @@ $color2: #ff5857;
       button[mat-button] {
         height: auto !important;
         padding: 12px 24px !important;
+        border-radius: var(--mat-sys-corner-extra-large);
         
         // Target internal div for scaling
         > div {
