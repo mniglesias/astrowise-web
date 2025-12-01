@@ -37,6 +37,14 @@
   top: 40px;
   left: 50px;
   z-index: 100;
+
+  &.desktop-logo {
+    display: block;
+  }
+
+  &.mobile-logo {
+    display: none;
+  }
 }
 
 .logo {
@@ -599,15 +607,42 @@ $color2: #ff5857;
 }
 
 /* ================================
+   MOBILE HEADER
+   ================================ */
+
+.mobile-header {
+  display: none; // Oculto por defecto en desktop
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 101;
+  padding: 20px;
+  transition: all 0.3s ease;
+
+  &.sticky {
+    background: color-mix(
+      in srgb,
+      var(--mat-sys-card-background) 90%,
+      transparent
+    );
+    backdrop-filter: blur(20px) saturate(100%);
+    -webkit-backdrop-filter: blur(20px) saturate(100%);
+    border-bottom: 1px solid var(--mat-sys-toolbar-border);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* ================================
    MOBILE MENU TOGGLE BUTTON
    ================================ */
 
 .mobile-menu-toggle {
   display: none; // Oculto por defecto en desktop
   position: fixed;
-  top: 20px;
-  right: 20px;
-  z-index: 101;
+  bottom: 20px;
+  left: 20px;
+  z-index: 9999;
   background: color-mix(
     in srgb,
     var(--mat-sys-card-background) 70%,
@@ -617,9 +652,16 @@ $color2: #ff5857;
   -webkit-backdrop-filter: blur(10px) saturate(100%);
   border: 1px solid var(--mat-sys-toolbar-border);
   border-radius: 50%;
-  width: 48px;
-  height: 48px;
+  width: 56px;
+  height: 56px;
   color: var(--mat-sys-on-surface) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease;
+
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  }
 }
 
 .mobile-overlay {
@@ -643,6 +685,13 @@ $color2: #ff5857;
    ================================ */
 
 @media (max-width: 1024px) {
+  // Mostrar mobile header (solo logo centrado)
+  .mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   // Mostrar botón hamburguesa
   .mobile-menu-toggle {
     display: flex;
@@ -655,12 +704,18 @@ $color2: #ff5857;
     display: block;
   }
 
-  // Logo fijo en la parte superior, más pequeño
-  .logo-container {
-    position: fixed;
-    top: 35px;
-    left: 20px;
-    z-index: 100;
+  // Ocultar logo de desktop
+  .logo-container.desktop-logo {
+    display: none;
+  }
+
+  // Logo dentro del header mobile
+  .logo-container.mobile-logo {
+    display: block;
+    position: relative;
+    top: 0;
+    left: 0;
+    z-index: 102;
   }
 
   .logo {
@@ -953,10 +1008,10 @@ $color2: #ff5857;
   }
 
   .mobile-menu-toggle {
-    width: 44px;
-    height: 44px;
-    top: 18px;
-    right: 18px;
+    width: 52px;
+    height: 52px;
+    bottom: 16px;
+    left: 16px;
   }
 
   .main-title {

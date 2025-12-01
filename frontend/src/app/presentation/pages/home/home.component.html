@@ -5,7 +5,8 @@
   <div class="blob blob4"></div>
 </div>
 
-<div class="logo-container slide-in-left" appFadeIn>
+<!-- Logo para desktop -->
+<div class="logo-container desktop-logo slide-in-left" appFadeIn>
   <img
     [src]="
       currentTheme().id === 'light'
@@ -17,6 +18,22 @@
   />
 </div>
 
+<!-- Header mobile con logo centrado -->
+<div class="mobile-header" [class.sticky]="isSticky">
+  <div class="logo-container mobile-logo">
+    <img
+      [src]="
+        currentTheme().id === 'light'
+          ? 'img/logo_inverted.png'
+          : 'img/logo_transparent-bg.png'
+      "
+      alt="logo"
+      class="logo"
+    />
+  </div>
+</div>
+
+<!-- Botón de menú flotante (abajo izquierda) -->
 <button class="mobile-menu-toggle" mat-icon-button (click)="toggleMobileMenu()">
   <i-tabler [name]="isMobileMenuOpen ? 'x' : 'menu'"></i-tabler>
 </button>
@@ -37,10 +54,10 @@
         routerLinkActive="active-link"
         [routerLinkActiveOptions]="{ exact: false }"
       >
-      <div class="flex items-center gap-1">
-        <i-tabler name="home"></i-tabler>
-        <span>Inicio</span>
-      </div>
+        <div class="flex items-center gap-1">
+          <i-tabler name="home"></i-tabler>
+          <span>Inicio</span>
+        </div>
       </button>
 
       <button
@@ -50,10 +67,10 @@
         routerLinkActive="active-link"
         [routerLinkActiveOptions]="{ exact: false }"
       >
-      <div class="flex items-center gap-1">
-        <i-tabler name="devices-code"></i-tabler>
-        <span>Servicios</span>
-      </div>
+        <div class="flex items-center gap-1">
+          <i-tabler name="devices-code"></i-tabler>
+          <span>Servicios</span>
+        </div>
       </button>
 
       <button
@@ -63,10 +80,10 @@
         routerLinkActive="active-link"
         [routerLinkActiveOptions]="{ exact: false }"
       >
-      <div class="flex items-center gap-1">
-        <i-tabler name="users"></i-tabler>
-        <span>Nosotros</span>
-      </div>
+        <div class="flex items-center gap-1">
+          <i-tabler name="users"></i-tabler>
+          <span>Nosotros</span>
+        </div>
       </button>
 
       <button
@@ -76,10 +93,10 @@
         routerLinkActive="active-link"
         [routerLinkActiveOptions]="{ exact: false }"
       >
-      <div class="flex items-center gap-1">
-        <i-tabler name="mail"></i-tabler>
-        <span>Contacto</span>
-      </div>
+        <div class="flex items-center gap-1">
+          <i-tabler name="mail"></i-tabler>
+          <span>Contacto</span>
+        </div>
       </button>
     </div>
   </div>
