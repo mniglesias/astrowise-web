@@ -716,10 +716,19 @@ $color2: #ff5857;
     top: 0;
     left: 0;
     z-index: 102;
+
+    .logo {
+      width: 180px; // Logo más pequeño en el header mobile
+    }
   }
 
   .logo {
     width: 220px;
+  }
+
+  // Header mobile más compacto
+  .mobile-header {
+    padding: 12px 20px;
   }
 
   // Sidebar centrado en pantalla cuando se abre
