@@ -100,7 +100,6 @@
 .page-wrapper {
   margin-left: 0;
   width: 100%;
-  margin-top: 40px;
 }
 
 .main-content {
@@ -720,7 +719,7 @@ $color2: #ff5857;
     );
     padding: 32px 48px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-    
+
     .nav-container {
       flex-direction: column;
       gap: 32px; // Increased gap
@@ -729,7 +728,7 @@ $color2: #ff5857;
         height: auto !important;
         padding: 12px 24px !important;
         border-radius: var(--mat-sys-corner-extra-large);
-        
+
         // Target internal div for scaling
         > div {
           gap: 8px;
@@ -759,7 +758,7 @@ $color2: #ff5857;
     margin: 32px auto 0; // Increased margin
     transform: none;
     width: fit-content;
-    
+
     // Scale up theme toggle
     transform: scale(1.2);
   }
@@ -783,7 +782,7 @@ $color2: #ff5857;
   .content-wrapper {
     padding: 0 20px;
     height: 100%;
-    padding-top: 100px;
+    padding-top: 0px;
     padding-bottom: 80px;
     display: flex;
     flex-direction: column;
