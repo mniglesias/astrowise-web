@@ -14,21 +14,27 @@
 
 .sidebar {
   position: fixed;
+  top: 30px;
   left: 0;
-  top: 0;
-  bottom: 0;
-  width: 80px;
+  right: 0;
+  width: 100%;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
-  padding: 40px 0;
+  gap: 0;
   z-index: 50;
+  padding: 0;
+  pointer-events: none; // Allow clicks to pass through empty space
+
+  > * {
+    pointer-events: auto; // Re-enable clicks on children
+  }
 }
 
 .logo-container {
   position: fixed;
-  top: 50px;
+  top: 40px;
   left: 50px;
   z-index: 100;
 }
@@ -50,14 +56,27 @@
   -webkit-backdrop-filter: blur(10px) saturate(100%);
   border: 1px solid var(--mat-sys-toolbar-border);
   border-radius: var(--mat-sys-corner-extra-large);
-  padding: 12px 8px;
+  padding: 8px;
+
+  // Asegurar color correcto para los botones de navegación
+  .nav-container {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    align-items: center;
+
+    button[mat-button] {
+      color: var(--mat-sys-on-surface) !important;
+      min-width: 64px;
+    }
+  }
 }
 
 .theme-toggle-container {
   position: absolute;
-  bottom: 40px;
-  left: 50%;
-  transform: translateX(-50%);
+  right: 50px;
+  top: 50%;
+  transform: translateY(-50%);
   z-index: 2;
   background: color-mix(
     in srgb,
@@ -72,11 +91,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
+
+  button[mat-icon-button] {
+    color: var(--mat-sys-on-surface) !important;
+  }
 }
 
 .page-wrapper {
-  margin-left: 80px;
-  width: calc(100% - 80px);
+  margin-left: 0;
+  width: 100%;
+  margin-top: 40px;
 }
 
 .main-content {
@@ -215,9 +239,8 @@
   }
 
   @media (max-width: 1024px) {
-    margin-top: 60px;
     width: 100%;
-    max-width: 100%;
+    max-width: 400px;
     min-height: auto;
     height: auto;
   }
@@ -597,6 +620,7 @@ $color2: #ff5857;
   border-radius: 50%;
   width: 48px;
   height: 48px;
+  color: var(--mat-sys-on-surface) !important;
 }
 
 .mobile-overlay {
@@ -619,7 +643,7 @@ $color2: #ff5857;
    RESPONSIVE MOBILE
    ================================ */
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   // Mostrar botón hamburguesa
   .mobile-menu-toggle {
     display: flex;
@@ -644,17 +668,40 @@ $color2: #ff5857;
     width: 160px;
   }
 
-  // Sidebar oculto por defecto, se desliza desde la izquierda
+  // Sidebar centrado en pantalla cuando se abre
   .sidebar {
     position: fixed;
-    left: -80px; // Oculto fuera de la pantalla
-    top: 0;
-    bottom: 0;
-    width: 80px;
-    transition: left 0.2s ease-in-out;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    right: auto;
+    bottom: auto;
+    width: auto;
+    height: auto;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-direction: column;
+    padding: 0;
+    justify-content: center;
+    pointer-events: none;
+    background: transparent; // El fondo lo da el toolbar-container
+
+    // Reset desktop children pointer events
+    > * {
+      pointer-events: none;
+    }
 
     &.mobile-open {
-      left: 0; // Visible cuando está abierto
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, -50%) scale(1);
+      pointer-events: auto;
+
+      // Re-enable clicks on children when open
+      > * {
+        pointer-events: auto;
+      }
     }
 
     // Desactivar animaciones de fade-in en mobile
@@ -665,15 +712,55 @@ $color2: #ff5857;
     }
   }
 
+  .toolbar-container {
+    background: color-mix(
+      in srgb,
+      var(--mat-sys-card-background) 90%,
+      transparent
+    );
+    padding: 32px 48px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    
+    .nav-container {
+      flex-direction: column;
+      gap: 32px; // Increased gap
+
+      button[mat-button] {
+        height: auto !important;
+        padding: 12px 24px !important;
+        
+        // Target internal div for scaling
+        > div {
+          gap: 8px;
+        }
+
+        i-tabler {
+          font-size: 32px !important; // Larger icons
+          width: 32px !important;
+          height: 32px !important;
+        }
+
+        span {
+          font-size: 1.25rem !important; // Larger text
+          font-weight: 500;
+        }
+      }
+    }
+  }
+
   // Ajustar posicionamiento del theme toggle en mobile
   .theme-toggle-container {
-    position: absolute;
-    bottom: 40px;
-    left: 0;
-    right: 0;
-    margin: 0 auto;
+    position: relative;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    top: auto;
+    margin: 32px auto 0; // Increased margin
     transform: none;
     width: fit-content;
+    
+    // Scale up theme toggle
+    transform: scale(1.2);
   }
 
   // Page wrapper sin margen izquierdo
@@ -727,8 +814,14 @@ $color2: #ff5857;
   // Feature card adaptada
   .feature-card {
     padding: 20px 24px;
-    max-width: 100%;
-    margin: 0 20px;
+    max-width: 400px;
+    margin: 0;
+  }
+
+  #servicios .feature-card {
+    width: calc(50% - 12px);
+    min-width: 300px;
+    flex-grow: 1;
   }
 
   .feature-text {
@@ -738,7 +831,7 @@ $color2: #ff5857;
   // Footer question al final de la sección de inicio
   .footer-question {
     position: absolute;
-    bottom: 40px;
+    bottom: 80px;
     left: 0;
     right: 0;
     margin: 0 auto;
@@ -866,7 +959,9 @@ $color2: #ff5857;
 
   .feature-card {
     padding: 16px 20px;
-    margin: 0 16px;
+    margin: 0;
+    width: 100%;
+    min-width: 0;
   }
 
   .float-contact-button {
@@ -899,5 +994,9 @@ $color2: #ff5857;
   .contact-card {
     margin: 0 16px;
     padding: 1.25rem;
+  }
+
+  .footer-question {
+    bottom: 40px;
   }
 }

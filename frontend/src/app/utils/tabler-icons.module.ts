@@ -11,6 +11,7 @@ import {
   IconUsers,
   IconMenu,
   IconChevronDown,
+  IconX,
 } from "angular-tabler-icons/icons";
 
 const ICONS = {
@@ -23,6 +24,7 @@ const ICONS = {
   IconUsers,
   IconMenu,
   IconChevronDown,
+  IconX
 } as const;
 
 @NgModule({
