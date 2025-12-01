@@ -727,14 +727,12 @@ $color2: #ff5857;
     position: fixed;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%) scale(0.9);
+    transform: translate(-50%, -50%) scale(0);
     right: auto;
     bottom: auto;
     width: auto;
     height: auto;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     flex-direction: column;
     padding: 0;
     justify-content: center;
@@ -747,8 +745,6 @@ $color2: #ff5857;
     }
 
     &.mobile-open {
-      opacity: 1;
-      visibility: visible;
       transform: translate(-50%, -50%) scale(1);
       pointer-events: auto;
 
@@ -772,8 +768,12 @@ $color2: #ff5857;
       var(--mat-sys-card-background) 90%,
       transparent
     );
+    backdrop-filter: blur(10px) saturate(100%);
+    -webkit-backdrop-filter: blur(10px) saturate(100%);
     padding: 32px 48px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    will-change: transform, opacity;
+    transform: translateZ(0); // Forzar aceleración por hardware
 
     .nav-container {
       flex-direction: column;
