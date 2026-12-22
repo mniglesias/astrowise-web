@@ -1,0 +1,126 @@
+:host {
+  display: block;
+  position: relative;
+  // Una pantalla fija más un tramo de scroll por cada servicio adicional
+  height: calc(100vh + (var(--steps) - 1) * 60vh);
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 0 20px;
+  color: var(--mat-sys-on-background);
+}
+
+.title {
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 500;
+  line-height: 1.1;
+  text-align: center;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+}
+
+.cards {
+  display: grid;
+  width: min(640px, 100%);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 300px;
+  padding: 40px 32px;
+  text-align: center;
+  background: var(--mat-sys-card-background);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--mat-sys-toolbar-border);
+  border-radius: var(--mat-sys-corner-extra-large);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  transform: translateY(60px) scale(0.95);
+  transition: opacity 0.45s, transform 0.45s;
+
+  &.past {
+    transform: translateY(-60px) scale(0.95);
+  }
+
+  &.active {
+    opacity: 1;
+    transform: none;
+  }
+
+  p {
+    margin: 0;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+}
+
+.icon {
+  font-size: clamp(3.5rem, 8vw, 5rem);
+  line-height: 1;
+}
+
+.steps {
+  display: flex;
+  gap: 8px;
+}
+
+.step {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 30%, transparent);
+  cursor: pointer;
+  transition: width 0.3s, background-color 0.3s;
+
+  &.active {
+    width: 36px;
+    background: #f09819;
+  }
+}
+
+// Sin movimiento: lista normal con todos los servicios a la vista
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    height: auto;
+  }
+
+  .stage {
+    position: static;
+    height: auto;
+    padding-block: 48px;
+  }
+
+  .cards {
+    gap: 16px;
+  }
+
+  .card {
+    grid-area: auto;
+    min-height: 0;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .steps {
+    display: none;
+  }
+}

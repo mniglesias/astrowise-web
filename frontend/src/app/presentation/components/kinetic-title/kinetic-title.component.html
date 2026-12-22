@@ -1,0 +1,12 @@
+<h1 class="main-title" aria-label="Experiencia digital para su negocio">
+  <span class="line" aria-hidden="true">
+    @for (word of words; track word) {
+      <span class="word" [style.--order]="$index">{{ word }}</span>
+    }
+  </span>
+  <span class="rotator word" [style.--order]="words.length" aria-hidden="true">
+    @for (ending of endings; track ending) {
+      <span class="ending" [class.active]="$index === active()">{{ ending }}</span>
+    }
+  </span>
+</h1>

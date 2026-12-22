@@ -1,0 +1,29 @@
+<div class="stage">
+  <h2 class="title">Lo que hacemos</h2>
+
+  <ul class="cards">
+    @for (service of services; track service.text) {
+      <li
+        class="card"
+        [class.active]="$index === active()"
+        [class.past]="$index < active()"
+      >
+        <span class="icon" aria-hidden="true">{{ service.icon }}</span>
+        <p>{{ service.text }}</p>
+      </li>
+    }
+  </ul>
+
+  <div class="steps">
+    @for (service of services; track service.text) {
+      <button
+        type="button"
+        class="step"
+        [class.active]="$index === active()"
+        [attr.aria-label]="'Ver: ' + service.text"
+        [attr.aria-current]="$index === active() ? 'step' : null"
+        (click)="goTo($index)"
+      ></button>
+    }
+  </div>
+</div>

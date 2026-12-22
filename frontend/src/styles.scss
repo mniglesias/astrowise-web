@@ -129,7 +129,9 @@ body {
 
   @include mat.card-overrides(
     (
-      container-color: var(--mat-sys-content-container-color),
+      elevated-container-color: var(--mat-sys-content-container-color),
+      filled-container-color: var(--mat-sys-content-container-color),
+      outlined-container-color: var(--mat-sys-content-container-color),
       outlined-outline-width: 0,
       outlined-container-elevation: var(--mat-sys-level1),
     )
@@ -351,3 +353,133 @@ body {
   }
 }
 
+
+/* ================================
+   PARALLAX
+   Usa la propiedad `translate`, que se suma a las animaciones con `transform`
+   ================================ */
+// Solo acompaña a la portada: se desvanece y se detiene al salir de ella
+body .content-wrapper .background-text {
+  translate: 0 calc(min(var(--scroll-y, 0), 700) * 0.4px);
+  opacity: calc(0.05 * max(0, 1 - var(--scroll-y, 0) / 700));
+}
+
+/* ================================
+   CÁPSULA DESLIZANTE DEL MENÚ
+   ================================ */
+body .sidebar .nav-container {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--pill-width, 0);
+    height: var(--pill-height, 0);
+    translate: var(--pill-x, 0) var(--pill-y, 0);
+    background: color-mix(in srgb, #f09819 18%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, #f09819 45%, transparent);
+    border-radius: var(--mat-sys-corner-extra-large);
+    pointer-events: none;
+    transition: translate 0.18s cubic-bezier(0.4, 0, 0.2, 1), width 0.18s,
+      height 0.18s;
+  }
+
+  // La cápsula reemplaza al resaltado propio de los botones
+  .mat-mdc-button-persistent-ripple::before {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .sidebar .nav-container::before {
+    transition: none;
+  }
+}
+
+/* ================================
+   MOVIMIENTO REDUCIDO
+   ================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body .arrow-icon {
+    animation: none !important;
+  }
+
+  .fade-in,
+  .slide-in-down,
+  .slide-in-left,
+  .blur-reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    clip-path: none;
+    transition: none;
+  }
+}
+
+/* ================================
+   CABECERA COMPACTA (ESCRITORIO)
+   Al bajar, los enlaces se ocultan y el logo pasa dentro del contenedor
+   ================================ */
+@media (min-width: 1025px) {
+  body .logo-container.desktop-logo {
+    translate: 0 0;
+    transition: opacity 0.8s, transform 0.8s, left 0.5s, top 0.5s,
+      translate 0.5s;
+
+    .logo {
+      transition: width 0.5s;
+    }
+
+    &.compact {
+      top: 47px;
+      left: 50%;
+      translate: -50% 0;
+
+      .logo {
+        width: 160px;
+      }
+    }
+  }
+
+  body .sidebar .toolbar-container {
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+    height: 58px;
+    transition: opacity 0.8s, transform 0.8s, min-width 0.5s;
+  }
+
+  body .sidebar .nav-container {
+    max-width: 600px;
+    white-space: nowrap;
+    transition: max-width 0.5s, opacity 0.3s, visibility 0.5s;
+  }
+
+  body .sidebar.compact {
+    .toolbar-container {
+      min-width: 210px;
+    }
+
+    .nav-container {
+      max-width: 0;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .logo-container.desktop-logo,
+  body .logo-container.desktop-logo .logo,
+  body .sidebar .toolbar-container,
+  body .sidebar .nav-container {
+    transition: none;
+  }
+}

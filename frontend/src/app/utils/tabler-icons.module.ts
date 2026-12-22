@@ -1,7 +1,8 @@
 import { NgModule } from "@angular/core";
 
-import { TablerIconsModule } from "angular-tabler-icons";
 import {
+  TablerIconComponent,
+  provideTablerIcons,
   IconSun,
   IconMoon,
   IconMail,
@@ -12,7 +13,7 @@ import {
   IconMenu,
   IconChevronDown,
   IconX,
-} from "angular-tabler-icons/icons";
+} from "@tabler/icons-angular";
 
 const ICONS = {
   IconSun,
@@ -24,11 +25,12 @@ const ICONS = {
   IconUsers,
   IconMenu,
   IconChevronDown,
-  IconX
-} as const;
+  IconX,
+};
 
 @NgModule({
-  imports: [TablerIconsModule.pick(ICONS)],
-  exports: [TablerIconsModule],
+  imports: [TablerIconComponent],
+  exports: [TablerIconComponent],
+  providers: [provideTablerIcons(ICONS)],
 })
 export class IconsModule {}

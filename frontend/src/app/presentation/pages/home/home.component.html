@@ -1,21 +1,23 @@
-<div class="background">
-  <div class="blob blob1"></div>
-  <div class="blob blob2"></div>
-  <div class="blob blob3"></div>
-  <div class="blob blob4"></div>
-</div>
+<!-- Fondo: variant="halo", "cursor" o "tinte" -->
+<app-background variant="cursor" />
 
 <!-- Logo para desktop -->
-<div class="logo-container desktop-logo slide-in-left" appFadeIn>
-  <img
-    [src]="
-      currentTheme().id === 'light'
-        ? 'img/logo_inverted.png'
-        : 'img/logo_transparent-bg.png'
-    "
-    alt="logo"
-    class="logo"
-  />
+<div
+  class="logo-container desktop-logo slide-in-left"
+  appFadeIn
+  [class.compact]="isSticky"
+>
+  <button type="button" aria-label="Volver al inicio" (click)="scrollToTop()">
+    <img
+      [src]="
+        currentTheme().id === 'light'
+          ? 'img/logo_inverted.png'
+          : 'img/logo_transparent-bg.png'
+      "
+      alt="logo"
+      class="logo"
+    />
+  </button>
 </div>
 
 <!-- Header mobile con logo centrado -->
@@ -35,7 +37,7 @@
 
 <!-- Botón de menú flotante (abajo izquierda) -->
 <button class="mobile-menu-toggle" mat-icon-button (click)="toggleMobileMenu()">
-  <i-tabler [name]="isMobileMenuOpen ? 'x' : 'menu'"></i-tabler>
+  <tabler-icon [icon]="isMobileMenuOpen ? 'x' : 'menu'"></tabler-icon>
 </button>
 
 <div
@@ -44,9 +46,13 @@
   (click)="toggleMobileMenu()"
 ></div>
 
-<div class="sidebar" [class.mobile-open]="isMobileMenuOpen">
+<div
+  class="sidebar"
+  [class.mobile-open]="isMobileMenuOpen"
+  [class.compact]="isSticky"
+>
   <div class="toolbar-container slide-in-left" appFadeIn>
-    <div class="nav-container">
+    <div class="nav-container" [appSlidingPill]="navSections">
       <button
         mat-button
         routerLink="."
@@ -55,7 +61,7 @@
         [routerLinkActiveOptions]="{ exact: false }"
       >
         <div class="flex items-center gap-1">
-          <i-tabler name="home"></i-tabler>
+          <tabler-icon icon="home"></tabler-icon>
           <span>Inicio</span>
         </div>
       </button>
@@ -68,7 +74,7 @@
         [routerLinkActiveOptions]="{ exact: false }"
       >
         <div class="flex items-center gap-1">
-          <i-tabler name="devices-code"></i-tabler>
+          <tabler-icon icon="devices-code"></tabler-icon>
           <span>Servicios</span>
         </div>
       </button>
@@ -81,7 +87,7 @@
         [routerLinkActiveOptions]="{ exact: false }"
       >
         <div class="flex items-center gap-1">
-          <i-tabler name="users"></i-tabler>
+          <tabler-icon icon="users"></tabler-icon>
           <span>Nosotros</span>
         </div>
       </button>
@@ -94,7 +100,7 @@
         [routerLinkActiveOptions]="{ exact: false }"
       >
         <div class="flex items-center gap-1">
-          <i-tabler name="mail"></i-tabler>
+          <tabler-icon icon="mail"></tabler-icon>
           <span>Contacto</span>
         </div>
       </button>
@@ -102,10 +108,10 @@
   </div>
   <div class="theme-toggle-container slide-in-left" appFadeIn>
     <button mat-icon-button (click)="toggleTheme()">
-      <i-tabler
+      <tabler-icon
         class="mb-1"
-        [name]="currentTheme().id === 'dark' ? 'moon' : 'sun'"
-      ></i-tabler>
+        [icon]="currentTheme().id === 'dark' ? 'moon' : 'sun'"
+      ></tabler-icon>
     </button>
   </div>
 </div>
@@ -117,15 +123,13 @@
         <span>TECH STUDIO 🚀</span>
       </div>
 
-      <h1 class="main-title blur-reveal" appFadeIn>
-        Experiencia digital para su negocio
-      </h1>
+      <app-kinetic-title />
 
       <p class="subtitle blur-reveal" appFadeIn>
         Desarrollo web y consultoría tecnológica ✨
       </p>
 
-      <div class="background-text">ASTROWISE</div>
+      <div class="background-text" appParallax data-backdrop-word>ASTROWISE</div>
 
       <div class="feature-card">
         <div class="feature-icon">💎</div>
@@ -136,7 +140,7 @@
 
       <div class="footer-question">
         <p>¿Qué servicios ofrecemos?</p>
-        <i-tabler name="chevron-down" class="arrow-icon"></i-tabler>
+        <tabler-icon icon="chevron-down" class="arrow-icon"></tabler-icon>
       </div>
     </div>
   </div>
@@ -156,39 +160,7 @@
     </a>
   </div>
 
-  <div
-    id="servicios"
-    class="flex mt-12 flex-col items-center justify-center mb-12 fade-in"
-    appFadeIn
-  >
-    <h1 class="secondary-title">Lo que hacemos</h1>
-    <div class="flex flex-wrap justify-center gap-6 max-w-6xl">
-      <div class="feature-card">
-        <div class="feature-icon">💼</div>
-        <p class="feature-text">Aplicaciones web que crecen con tu negocio</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">📱</div>
-        <p class="feature-text">Apps móviles nativas e híbridas</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">⚙️</div>
-        <p class="feature-text">Automatización inteligente de procesos</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">🎨</div>
-        <p class="feature-text">Diseño UI/UX que enamora a tus usuarios</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">🔌</div>
-        <p class="feature-text">Integraciones y APIs robustas</p>
-      </div>
-    </div>
-  </div>
+  <app-services-story id="servicios" />
 
   <section
     id="nosotros"
@@ -231,7 +203,7 @@
       <div>
         <h2 class="text-4xl font-bold mb-4">¿Tenés un proyecto en mente? 🚀</h2>
         <p class="text-lg opacity-80 leading-relaxed">
-          ¡Nos encantaría conocerlo! Ya sea que quieras lanzar una nueva app,
+          ¡Nos encantaría conocerlo! Ya sea que quieras lanzar una nueva aplicación web,
           renovar tu sitio web o automatizar procesos, estamos listos para
           convertir tu visión en realidad.
         </p>

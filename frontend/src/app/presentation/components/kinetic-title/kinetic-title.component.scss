@@ -1,0 +1,79 @@
+:host {
+  display: block;
+  position: relative;
+  z-index: 3;
+}
+
+.main-title {
+  font-size: clamp(3rem, 5.5vw, 5rem);
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 0 0 24px;
+  color: var(--mat-sys-on-background);
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.25em;
+}
+
+.word {
+  animation: word-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--order) * 120ms);
+}
+
+// Todas las terminaciones comparten celda, así el ancho no salta al rotar
+.rotator {
+  display: inline-grid;
+}
+
+.ending {
+  grid-area: 1 / 1;
+  color: #f09819;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(0.4em);
+  transition: opacity 0.5s, filter 0.5s, transform 0.5s;
+
+  &.active {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(0.5em);
+  }
+}
+
+@media (max-width: 1024px) {
+  .main-title {
+    font-size: clamp(2rem, 8vw, 3rem);
+    padding: 0 20px;
+    margin: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-title {
+    font-size: clamp(1.75rem, 8vw, 2rem);
+    padding: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word {
+    animation: none;
+  }
+
+  .ending {
+    transition: none;
+  }
+}

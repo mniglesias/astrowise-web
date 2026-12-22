@@ -1,5 +1,11 @@
-import { Component, computed, HostListener, inject } from "@angular/core";
-import { CommonModule } from "@angular/common";
+import {
+  afterNextRender,
+  Component,
+  computed,
+  HostListener,
+  inject,
+  Injector,
+} from "@angular/core";
 import { RouterModule } from "@angular/router";
 import { MatButtonModule } from "@angular/material/button";
 import { MatToolbarModule } from "@angular/material/toolbar";
@@ -7,6 +13,12 @@ import { MatTooltipModule } from "@angular/material/tooltip";
 import { IconsModule } from "../../../utils/tabler-icons.module";
 import { ThemeService } from "../../../services/theme.service";
 import { FadeInDirective } from "../../directives/fade-in.directive";
+import { SlidingPillDirective } from "../../directives/sliding-pill.directive";
+import { ParallaxDirective } from "../../directives/parallax.directive";
+import { KineticTitleComponent } from "../../components/kinetic-title/kinetic-title.component";
+import { ServicesStoryComponent } from "../../components/services-story/services-story.component";
+import { BackgroundComponent } from "../../components/background/background.component";
+import { prefersReducedMotion } from "../../../utils/motion";
 import {
   FormBuilder,
   FormGroup,
@@ -20,21 +32,28 @@ import {
   styleUrl: "./home.component.scss",
   standalone: true,
   imports: [
-    CommonModule,
     MatToolbarModule,
     MatButtonModule,
     MatTooltipModule,
     RouterModule,
     IconsModule,
     FadeInDirective,
+    SlidingPillDirective,
+    ParallaxDirective,
+    BackgroundComponent,
+    KineticTitleComponent,
+    ServicesStoryComponent,
     ReactiveFormsModule,
   ],
 })
 export class HomeComponent {
   protected readonly themeService = inject(ThemeService);
   private readonly fb = inject(FormBuilder);
+  private readonly injector = inject(Injector);
 
   currentTheme = computed(() => this.themeService.currentTheme());
+
+  protected readonly navSections = ["inicio", "servicios", "nosotros", "contacto"];
 
   isSticky = false;
   isMobileMenuOpen = false;
@@ -54,9 +73,27 @@ export class HomeComponent {
     this.isSticky = window.scrollY > 50;
   }
 
+  scrollToTop() {
+    // El desplazamiento suave lo aporta `scroll-behavior` en los estilos globales
+    window.scrollTo({ top: 0 });
+  }
+
   toggleTheme() {
     const newTheme = this.currentTheme().id === "light" ? "dark" : "light";
-    this.themeService.setTheme(newTheme);
+    // Crossfade entre temas donde el navegador lo permite
+    if (!document.startViewTransition || prefersReducedMotion()) {
+      this.themeService.setTheme(newTheme);
+      return;
+    }
+
+    // La transición espera a que Angular pinte el tema nuevo antes de animar
+    document.startViewTransition(
+      () =>
+        new Promise<void>((resolve) => {
+          this.themeService.setTheme(newTheme);
+          afterNextRender(() => resolve(), { injector: this.injector });
+        })
+    );
   }
 
   toggleMobileMenu() {

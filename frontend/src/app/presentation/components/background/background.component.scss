@@ -1,0 +1,114 @@
+$color1: #f09819;
+$color2: #ff5857;
+$light-size: 1100px;
+
+:host {
+  // Posición de la luz mientras no se mueve el ratón
+  --x: 50vw;
+  --y: 45vh;
+  display: block;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* ================================
+   VARIANTE "halo"
+   ================================ */
+
+:host(.halo)::before,
+:host(.halo)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+// Luz centrada: los dos colores comparten centro y se apagan hacia los bordes
+:host(.halo)::before {
+  background: radial-gradient(
+    60% 55% at 50% 48%,
+    color-mix(in srgb, #{$color1} 24%, transparent),
+    color-mix(in srgb, #{$color2} 13%, transparent) 50%,
+    transparent 100%
+  );
+  animation: breathe 9s infinite alternate ease-in-out;
+}
+
+:host(.halo)::after {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--mat-sys-on-background) 14%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0.75;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(.halo)::before {
+    animation: none;
+  }
+}
+
+/* ================================
+   VARIANTE "cursor"
+   ================================ */
+
+// Rejilla de puntos tenue en toda la pantalla
+:host(.cursor)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--mat-sys-on-background) 12%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: 28px 28px;
+}
+
+// Encima, los puntos encendidos y las líneas que los unen
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.light {
+  position: absolute;
+  top: calc($light-size / -2);
+  left: calc($light-size / -2);
+  width: $light-size;
+  height: $light-size;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, #{$color1} 12%, transparent),
+    color-mix(in srgb, #{$color2} 6%, transparent) 45%,
+    transparent
+  );
+  // `translate` se compone en la GPU. Sin transición: sigue al cursor al instante
+  translate: var(--x) var(--y);
+}
+
+/* ================================
+   VARIANTE "tinte"
+   ================================ */
+
+:host(.tinte) {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, #{$color1} 16%, transparent),
+    color-mix(in srgb, #{$color2} 16%, transparent)
+  );
+}
